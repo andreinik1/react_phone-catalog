@@ -1,0 +1,46 @@
+@import '../../styles/mixins';
+
+.crumbs {
+  display: flex;
+  align-items: center;
+
+  margin: auto;
+  width: 1136px;
+  margin-bottom: 40px;
+
+  @include medium-screen {
+    width: 640px;
+  }
+
+  @media (min-width: 920px) and (max-width: $screen-medium-max) {
+    width: 920px;
+  }
+
+  @include small-screen {
+    margin-bottom: 24px;
+    width: 320px;
+  }
+
+
+  &__crumbImg {
+    width: 16px;
+    height: 16px;
+    margin: 0 8px 0 0;
+  }
+
+  &__crumbText {
+    font-family: Mont;
+    font-weight: 600;
+    font-size: 12px;
+    line-height: 16px;
+    letter-spacing: -0.01em;
+    cursor: pointer;
+
+    margin: 2px 8px 0 0;
+    color: $color-primary;
+
+    &--active {
+      color: $color-secondary;
+    }
+  }
+}

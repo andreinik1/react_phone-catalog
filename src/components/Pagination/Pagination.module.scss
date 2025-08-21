@@ -1,0 +1,91 @@
+@import '../../styles/variables.scss';
+@import '../../styles/mixins.scss';
+
+.selectWrapper {
+  position: relative;
+  display: inline-block;
+  width: 136px;
+  height: 40px;
+
+  @include large-screen {
+    width: 128px;
+  }
+
+  margin-bottom: 16px;
+}
+
+.pagination {
+  display: flex;
+  font-family: Mont;
+  flex-direction: column;
+
+  &__title {
+    font-weight: 600;
+    font-size: 12px;
+    line-height: 100%;
+    letter-spacing: 0%;
+    margin: 0 0 4px;
+    color: $color-secondary;
+  }
+
+  &__selecting {
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+
+    width: 136px;
+    height: 40px;
+    margin: 0;
+
+    @include large-screen {
+      width: 128px;
+    }
+
+
+    outline: none;
+    border-radius: 8px;
+    padding: 10px 12px;
+
+    font-weight: 700;
+    font-size: 14px;
+    line-height: 21px;
+    letter-spacing: 0%;
+    color: $color-primary;
+
+    border: 1px solid $color-icons;
+    background-color: white; // На случай если браузерное оформление прорывается
+
+    cursor: pointer;
+
+    & option {
+      font-family: Mont;
+      font-weight: 600;
+      font-size: 14px;
+      line-height: 21px;
+      letter-spacing: 0%;
+      color: $color-secondary;
+      padding: 6px 12px;
+
+      &:hover {
+        color: $color-primary;
+        background-color: $color-hover-bg;
+      }
+    }
+  }
+}
+
+.selectArrow {
+  position: absolute;
+  top: 50%;
+  right: 12px;
+  transform: translateY(-50%) rotate(0deg);
+  transition: transform 0.3s ease;
+  pointer-events: none;
+
+  width: 16px;
+  height: 16px;
+}
+
+.selectArrowRotated {
+  transform: translateY(-50%) rotate(180deg);
+}

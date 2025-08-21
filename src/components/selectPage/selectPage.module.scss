@@ -1,0 +1,72 @@
+@import '../../styles/variables.scss';
+@import '../../styles/mixins.scss';
+
+.selectPageWrapper {
+  display: flex;
+  align-items: self-start;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 80px;
+  position: relative;
+}
+
+.selectPage {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  max-width: 100%;
+  margin: 0;
+  padding: 0 0 10px;
+
+  &::-webkit-scrollbar {
+    height: 5px;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background-color: #ccc;
+    border-radius: 4px;
+  }
+}
+
+.pageItem {
+  width: 32px;
+  min-width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  background-color: transparent;
+
+  border: 1px solid $color-elements;
+  border-radius: 50%;
+  cursor: pointer;
+
+  font-family: Mont;
+  font-weight: 600;
+  font-size: 14px;
+  color: $color-primary;
+
+  &--active {
+    background-color: $color-primary;
+    color: $color-white;
+  }
+
+  &>img {
+    width: 16px;
+    height: 16px;
+  }
+}
+
+.rotatedIcon {
+  transform: rotate(180deg);
+}
+
+.pageLink {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}

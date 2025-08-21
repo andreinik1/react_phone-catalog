@@ -1,0 +1,65 @@
+@import '../../styles/mixins';
+
+.phonePage {
+  max-width: 1200px;
+  margin: auto;
+}
+
+.phones {
+  @include makeGrid;
+
+  font-family: Mont;
+
+
+  &__selectPage {
+    grid-column: 1 / -1 !important;
+
+  }
+
+  &__title {
+    margin: 0;
+    font-weight: 800;
+    font-style: Bold;
+    font-size: 48px;
+    line-height: 56px;
+    letter-spacing: -0.01em;
+    grid-column: 1 / -1 !important;
+
+    @include small-screen {
+      font-size: 32px;
+      line-height: 41px;
+    }
+  }
+
+  &__phoneCount {
+    margin: 0 0 32px;
+    font-weight: 600;
+    font-size: 14px;
+    line-height: 21px;
+    letter-spacing: 0;
+    grid-column: 1 / -1 !important;
+    color: $color-secondary;
+  }
+
+  &__phoneSort {
+    grid-column: 1 / -1 !important;
+    column-gap: 16px;
+    display: flex;
+  }
+
+  >* {
+    grid-column: span 6;
+
+    @include medium-screen {
+      grid-column: span 6;
+    }
+
+    @media (min-width: 920px) and (max-width: $screen-medium-max) {
+      grid-column: span 4;
+    }
+
+    @include small-screen {
+      grid-column: span 4;
+    }
+  }
+}

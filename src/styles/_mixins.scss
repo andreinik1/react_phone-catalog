@@ -1,0 +1,58 @@
+/* eslint-disable */
+@import './variables';
+
+
+@mixin large-screen {
+  @media (min-width: $screen-large) {
+    @content;
+  }
+}
+
+@mixin medium-screen {
+  @media (min-width: $screen-medium-min) and (max-width: $screen-medium-max) {
+    @content;
+  }
+}
+
+@mixin small-screen {
+  @media (min-width: $screen-small-min) and (max-width: $screen-small-max) {
+    @content;
+  }
+}
+
+@mixin header-text($size) {
+  font-family: Mont, sans-serif;
+  font-weight: 800;
+  font-size: $size;
+  line-height: 11px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+@mixin makeGrid() {
+  margin: auto;
+  display: grid;
+  width: 1136px;
+  justify-content: center;
+
+  grid-template-columns: repeat(24, 32px);
+  column-gap: 16px;
+  row-gap: 8px;
+
+  @include medium-screen {
+    width: 640px;
+    grid-template-columns: repeat(12, 1fr);
+  }
+
+  @media (min-width: 920px) and (max-width: $screen-medium-max) {
+    width: 920px;
+    grid-template-columns: repeat(12, 1fr);
+  }
+
+  @include small-screen {
+    width: 320px;
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  box-sizing: border-box;
+}

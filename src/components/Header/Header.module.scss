@@ -1,0 +1,213 @@
+@import '../../styles/mixins';
+
+@mixin doActive {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background-color: $color-primary;
+}
+
+.header {
+  display: flex;
+  box-sizing: border-box;
+  align-items: center;
+  justify-content: space-between;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  margin: 0;
+  z-index: 10;
+  background-color: $color-white;
+
+  box-shadow: 0px 1px 0px 0px $color-elements;
+
+
+  @include small-screen {
+    height: 48px;
+  }
+
+  @include large-screen {
+    height: 64px;
+  }
+
+  @include medium-screen {
+    height: 48px;
+  }
+
+  &__logo {
+    width: 80px;
+    height: 26px;
+
+    @include small-screen {
+      margin-inline: 24px 48px;
+    }
+
+    @include large-screen {
+      margin-inline: 16px 32px;
+    }
+
+    @include medium-screen {
+      margin-inline: 16px;
+    }
+
+  }
+}
+
+.menu {
+  position: fixed;
+  color: $color-secondary;
+  height: calc(100vh - 48px);
+  width: 100vw;
+  top: 49px;
+  padding-top: 24px;
+  padding-bottom: 16px;
+  background-color: white;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+
+  box-sizing: border-box;
+  z-index: 20;
+}
+
+
+.wrapper {
+  display: flex;
+  align-items: center;
+}
+
+.nav {
+  display: flex;
+  height: 100%;
+  align-items: center;
+
+  @include large-screen {
+    gap: 64px;
+  }
+
+  @include medium-screen {
+    gap: 32px;
+  }
+
+  @include small-screen {
+    flex-direction: column;
+    gap: 16px;
+
+  }
+
+  &__item {
+    position: relative;
+
+    @include header-text(12px);
+
+    @include small-screen {
+      margin-block: 8px;
+    }
+
+    color: $color-secondary;
+    text-decoration: none;
+
+    &--active {
+      color: $color-primary;
+
+      &::after {
+        @include doActive;
+
+
+        @include large-screen {
+          bottom: -26.5px;
+        }
+
+        @include medium-screen {
+          bottom: -18.5px;
+        }
+
+        @include small-screen {
+          bottom: -8px;
+        }
+      }
+    }
+  }
+}
+
+.icons {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+
+  @include small-screen {
+    width: 100vw;
+  }
+
+
+  &__icon {
+    width: 16px;
+    height: 16px;
+    opacity: 1;
+    position: relative;
+    background-color: &color-white !important;
+
+    padding: 16px;
+
+    @include large-screen {
+      padding: 24px;
+    }
+
+    @include small-screen {
+      padding-inline: calc((50vw - 16px)/2);
+      border-top: 1px solid $color-elements;
+      margin-bottom: 16px;
+    }
+
+    box-shadow: -1px 0px 0px $color-elements;
+
+    &--active {
+      color: $color-primary;
+
+      &::after {
+        @include doActive;
+        bottom: 0px;
+      }
+    }
+  }
+
+  &__badge {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+
+    position: absolute;
+
+    top: 18px;
+    right: 18px;
+
+    @include medium-screen {
+      top: 10px;
+      right: 10px;
+    }
+
+    @include small-screen {
+      top: 10px;
+      right: calc((50vw - 28px)/2);
+    }
+
+    background-color: #4219D0;
+    color: #fff;
+    border-radius: 50%;
+
+    width: 14px;
+    height: 14px;
+
+    font-family: Mont;
+    font-weight: 700;
+    font-size: 9px;
+    line-height: 100%;
+    letter-spacing: 0%;
+    text-align: center;
+
+  }
+}

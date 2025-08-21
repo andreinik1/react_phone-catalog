@@ -1,0 +1,127 @@
+@import '../../styles/mixins';
+
+.home {
+  display: flex;
+  flex-direction: column;
+  font-family: Mont;
+
+  margin: auto;
+  width: 1136px;
+
+  @include medium-screen {
+    width: 640px;
+  }
+
+  @media (min-width: 920px) and (max-width: $screen-medium-max) {
+    width: 920px;
+  }
+
+  @include small-screen {
+    width: 320px;
+  }
+
+  >* {
+    grid-column: 1 / -1;
+  }
+
+  &__title {
+    font-weight: 800;
+    font-style: Bold;
+    font-size: 48px;
+    line-height: 56px;
+    letter-spacing: -0.01em;
+
+    margin: 48px 0 56px;
+
+    grid-column: 1 / -1;
+  }
+
+  &__banner {
+    margin: 0 0 80px;
+  }
+
+  &__brandContent,
+  &__pricesContent {
+    display: flex;
+
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  &__brandModels,
+  &__category,
+  &__hotPriceModels {
+    margin: 0 0 80px !important;
+
+    >* {
+      margin-bottom: 0;
+    }
+  }
+
+  &__pricesTitle,
+  &__brandTitle,
+  &__categoryTitle {
+    margin: 0 0 24px;
+
+    font-weight: 800;
+    font-size: 32px;
+    line-height: 41px;
+    letter-spacing: -0.01em;
+  }
+
+  &__brandModels,
+  &__hotPriceModels {
+    @include makeGrid;
+
+    >* {
+      grid-column: span 6;
+    }
+  }
+
+  &__icon {
+    border: 1px solid $color-icons;
+    padding: 8px;
+    border-radius: 50%;
+  }
+
+  &__category {
+    margin: 0 0 80px;
+
+    @include makeGrid;
+  }
+
+  &__categoryTitle {
+    grid-column: 1/ -1;
+  }
+
+  &__categoryContent {
+    grid-column: span 8 !important;
+
+    >* {}
+  }
+
+  &__categoryImgContent {
+    width: 368px;
+    height: 368px;
+    overflow: hidden;
+    margin-bottom: 24px;
+  }
+
+  &__categoryContentTitle {
+    font-weight: 700;
+    font-size: 20px;
+    line-height: 100%;
+    letter-spacing: 0%;
+
+    margin: 0 0 4px;
+  }
+
+  &__categoryText {
+    font-weight: 500;
+    font-size: 14px;
+    line-height: 21px;
+    letter-spacing: 0%;
+
+    color: $color-secondary
+  }
+}
